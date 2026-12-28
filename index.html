@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
+<html lang="zh-Hant"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,127 +8,85 @@
 <title>快速筆記</title>
 <style>
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;-webkit-touch-callout:none}
-body{margin:0;min-height:100vh;background:#f5f5f7;color:#1d1d1f;padding-bottom:68px}
+body{margin:0;min-height:100vh;background:#f5f5f7;color:#1d1d1f;padding-bottom:66px}
 .h{display:none!important}
 .wrap{padding:28px 18px;max-width:460px;margin:0 auto}
-.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.card,.pan{background:rgba(255,255,255,.96);color:#1d1d1f;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
 h1{font-size:20px;margin:0 0 8px}
-.st{font-size:13px;color:#6e6e73;margin-bottom:14px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.st{font-size:13px;color:#6e6e73;margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .pb{border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:600;background:#e8e8ed;color:#1d1d1f}
-textarea,input{width:100%;border:1px solid #d2d2d7;border-radius:12px;padding:11px;font-size:15px}
-textarea{min-height:160px}
-.ios{min-height:100vh;padding:48px 20px 84px;background:linear-gradient(160deg,#1b2845,#274060 45%,#4a6fa5) center/cover no-repeat;color:#fff}
+textarea,input{width:100%;border:1px solid #d2d2d7;border-radius:12px;padding:10px;font-size:15px}
+textarea{min-height:150px}
+.ios{min-height:100vh;padding:46px 18px 84px;background:center/cover no-repeat;color:#fff}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;padding:0;font-size:11px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-.ico{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;overflow:hidden;background-size:cover;background-position:center;text-shadow:none}
-.c1{background:linear-gradient(145deg,#ffd60a,#ff9f0a)}
-.c2{background:linear-gradient(145deg,#30d158,#0a84ff)}
-.c3{background:linear-gradient(145deg,#5e5ce6,#bf5af2)}
-.c4{background:linear-gradient(145deg,#636366,#3a3a3c)}
-.pan{background:rgba(255,255,255,.96);color:#1d1d1f;border-radius:18px;padding:16px;text-shadow:none}
-.ios-set{position:fixed;inset:0 0 60px 0;background:#f2f2f7;color:#1d1d1f;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) 16px 24px;z-index:45;text-shadow:none}
-.set-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.set-h{font-size:30px;font-weight:700;margin:0 0 14px;letter-spacing:-.4px}
-.set-sec{font-size:12px;color:#6e6e73;margin:16px 12px 6px}
-.set-grp{background:#fff;border-radius:12px;overflow:hidden}
-.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:.5px solid #e5e5ea;font-size:15px}
-.set-row:last-child{border-bottom:0}
-.set-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.set-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mini{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;overflow:hidden;background-size:cover;background-position:center;flex-shrink:0}
-.set-act{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.sws{display:flex;gap:8px;align-items:center}
-.sw{width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,0,0,.1);padding:0}
-.web-pan{position:fixed;inset:0 0 60px 0;background:#fff;color:#1d1d1f;display:flex;flex-direction:column;z-index:50}
-.web-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) 12px 10px;background:#f2f2f7;border-bottom:1px solid #d2d2d7}
-.web-title{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.web-frame{flex:1;width:100%;border:0;background:#fff}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.ico{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;overflow:hidden;background:center/cover no-repeat;text-shadow:none}
+.c1{background:linear-gradient(145deg,#ffd60a,#ff9f0a)}.c2{background:linear-gradient(145deg,#30d158,#0a84ff)}.c3{background:linear-gradient(145deg,#5e5ce6,#bf5af2)}.c4{background:linear-gradient(145deg,#636366,#3a3a3c)}
+.set{position:fixed;inset:0 0 60px 0;background:#f2f2f7;color:#1d1d1f;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 16px 24px;z-index:45}
+.sh{font-size:28px;font-weight:700;margin:6px 0 12px}
+.ss{font-size:12px;color:#6e6e73;margin:14px 10px 6px}
+.sg{background:#fff;border-radius:12px;overflow:hidden}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:.5px solid #e5e5ea;font-size:14px}
+.sr:last-child{border-bottom:0}
+.sl{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;overflow:hidden;background:center/cover no-repeat;flex-shrink:0}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,0,0,.12);padding:0}
+.wp{position:fixed;inset:0 0 60px 0;background:#fff;color:#1d1d1f;display:flex;flex-direction:column;z-index:50}
+.wb{display:flex;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) 12px 10px;background:#f2f2f7;border-bottom:1px solid #d2d2d7}
+.wf{flex:1;width:100%;border:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
 .bp{border:0;border-radius:10px;background:#0071e3;color:#fff;padding:8px 12px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
-.bg{border:0;border-radius:10px;background:#e5e5ea;color:#1d1d1f;padding:7px 11px;font-size:13px;white-space:nowrap}
-.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e5e5ea;font-size:14px}
+.bg{border:0;border-radius:10px;background:#e5e5ea;color:#1d1d1f;padding:7px 10px;font-size:13px;white-space:nowrap}
 .lk{background:none;border:0;color:#0071e3;font-size:14px;padding:0;text-align:left;word-break:break-all;flex:1}
 .nav{position:fixed;left:0;right:0;bottom:0;height:60px;padding-bottom:env(safe-area-inset-bottom);background:rgba(18,18,22,.92);display:flex;justify-content:space-around;align-items:center;z-index:99}
 .nb{background:none;border:0;color:#f5f5f7;font-size:20px;width:64px;height:44px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
-.home-ring{width:22px;height:22px;border:2.4px solid #f5f5f7;border-radius:50%}
-</style>
-</head>
-<body>
+.ring{width:22px;height:22px;border:2.4px solid #f5f5f7;border-radius:50%}
+</style></head><body>
 <div id="pub" class="wrap"><div class="card">
-  <h1>快速筆記</h1>
-  <div id="st" class="st">點選編號切換常用標籤</div>
-  <div class="g2">
-    <button type="button" class="pb" data-k="1">標籤 1</button>
-    <button type="button" class="pb" data-k="2">標籤 2</button>
-    <button type="button" class="pb" data-k="3">標籤 3</button>
-    <button type="button" class="pb" data-k="4">標籤 4</button>
-  </div>
-  <textarea id="pn" placeholder="寫下一般備忘錄..."></textarea>
+<h1>快速筆記</h1><div id="st" class="st">點選編號切換常用標籤</div>
+<div class="g2"><button class="pb" data-k="1">標籤 1</button><button class="pb" data-k="2">標籤 2</button><button class="pb" data-k="3">標籤 3</button><button class="pb" data-k="4">標籤 4</button></div>
+<textarea id="pn" placeholder="寫下一般備忘錄..."></textarea>
 </div></div>
 <div id="sec" class="ios h">
-  <div id="hg" class="g4">
-    <button type="button" class="tile" data-o="p1"><div class="ico c1" id="ic-p1">📝</div>加密筆記</button>
-    <button type="button" class="tile" data-o="p2"><div class="ico c2" id="ic-p2">✅</div>待辦清單</button>
-    <button type="button" class="tile" data-o="p3"><div class="ico c3" id="ic-p3">🔗</div>私人書籤</button>
-    <button type="button" class="tile" data-o="p4"><div class="ico c4" id="ic-p4">⚙️</div>設定</button>
-    <button type="button" class="tile" data-lock><div class="ico c4" id="ic-lk">🔒</div>鎖定返回</button>
-  </div>
-  <div id="p1" class="pan h">
-    <div class="row"><strong>加密筆記</strong><button type="button" class="bg" data-b>回桌面</button></div>
-    <textarea id="sn" placeholder="輸入私密文字..."></textarea>
-    <div class="row" style="margin:10px 0 0"><span id="vs" style="font-size:12px;color:#6e6e73">已解密</span><button type="button" class="bp" id="sv">加密儲存</button></div>
-  </div>
-  <div id="p2" class="pan h">
-    <div class="row"><strong>私密待辦</strong><button type="button" class="bg" data-b>回桌面</button></div>
-    <div class="row"><input id="ti" placeholder="新增待辦..."><button type="button" class="bp" id="at">新增</button></div>
-    <div id="tl"></div>
-  </div>
-  <div id="p3" class="pan h">
-    <div class="row"><strong>私人書籤</strong><button type="button" class="bg" data-b>回桌面</button></div>
-    <input id="lt" placeholder="名稱（選填）" style="margin-bottom:8px">
-    <div class="row"><input id="lu" placeholder="貼上網址或 YouTube 連結"><button type="button" class="bp" id="al">儲存</button></div>
-    <div id="ll"></div>
-  </div>
-  <div id="p4" class="ios-set h">
-    <div class="set-top"><button type="button" class="bg" data-b>‹ 桌面</button><span id="ss" style="font-size:12px;color:#6e6e73">本機加密儲存</span></div>
-    <div class="set-h">設定</div>
-    <div class="set-sec">桌布</div>
-    <div class="set-grp">
-      <div class="set-row"><span>從相簿選擇桌布</span><label class="bp">選照片<input type="file" id="wpFile" accept="image/*" class="h"></label></div>
-      <div class="set-row"><span>內建漸層</span><div class="sws" id="wpSw"></div></div>
-      <div class="set-row"><span>恢復預設桌布</span><button type="button" class="bg" id="wpReset">重設</button></div>
-    </div>
-    <div class="set-sec">網頁與桌面圖標</div>
-    <div class="set-grp" id="iconCfg"></div>
-  </div>
-  <div id="pw" class="web-pan h">
-    <div class="web-bar">
-      <button type="button" class="bg" data-b>回桌面</button>
-      <span id="wt" class="web-title"></span>
-      <a id="wx" class="bp" target="_blank" rel="noopener noreferrer">外部開啟</a>
-    </div>
-    <iframe id="wf" class="web-frame" allow="fullscreen; autoplay; picture-in-picture"></iframe>
-  </div>
+<div id="hg" class="g4">
+<button class="tile" data-o="p1"><div class="ico c1" id="ic-p1">📝</div>加密筆記</button>
+<button class="tile" data-o="p2"><div class="ico c2" id="ic-p2">✅</div>待辦清單</button>
+<button class="tile" data-o="p3"><div class="ico c3" id="ic-p3">🔗</div>私人書籤</button>
+<button class="tile" data-o="p4"><div class="ico c4" id="ic-p4">⚙️</div>設定</button>
+<button class="tile" data-lock><div class="ico c4" id="ic-lk">🔒</div>鎖定返回</button>
 </div>
-<div class="nav">
-  <button type="button" class="nb" id="navBack" aria-label="返回">◁</button>
-  <button type="button" class="nb" id="navHome" aria-label="第二系統主畫面"><span class="home-ring"></span></button>
-  <button type="button" class="nb" id="navLock" aria-label="鎖定空間">▢</button>
+<div id="p1" class="pan h"><div class="row"><strong>加密筆記</strong><button class="bg" data-b>回桌面</button></div><textarea id="sn" placeholder="輸入私密文字..."></textarea><div class="row" style="margin:8px 0 0"><span id="vs" class="st" style="margin:0">已解密</span><button class="bp" id="sv">加密儲存</button></div></div>
+<div id="p2" class="pan h"><div class="row"><strong>私密待辦</strong><button class="bg" data-b>回桌面</button></div><div class="row"><input id="ti" placeholder="新增待辦..."><button class="bp" id="at">新增</button></div><div id="tl"></div></div>
+<div id="p3" class="pan h"><div class="row"><strong>私人書籤</strong><button class="bg" data-b>回桌面</button></div><input id="lt" placeholder="名稱（選填）" style="margin-bottom:8px"><div class="row"><input id="lu" placeholder="網址或 YouTube 連結"><button class="bp" id="al">儲存</button></div><div id="ll"></div></div>
+<div id="p4" class="set h"><div class="row"><button class="bg" data-b>‹ 桌面</button><span id="sm" class="st" style="margin:0">本機加密</span></div><div class="sh">設定</div>
+<div class="ss">桌布</div><div class="sg"><div class="sr"><span>相簿桌布</span><label class="bp">選照片<input id="wf0" type="file" accept="image/*" class="h"></label></div><div class="sr"><span>漸層配色</span><div id="wsw" style="display:flex;gap:8px"></div></div><div class="sr"><span>預設桌布</span><button class="bg" id="wrs">重設</button></div></div>
+<div class="ss">桌面與網頁圖標</div><div id="icg" class="sg"></div></div>
+<div id="pw" class="wp h"><div class="wb"><button class="bg" data-b>回桌面</button><span id="wt" class="sn" style="flex:1;font-size:14px;font-weight:600"></span><a id="wx" class="bp" target="_blank" rel="noopener noreferrer">外部開啟</a></div><iframe id="wf" class="wf" allow="fullscreen;autoplay;picture-in-picture"></iframe></div>
 </div>
+<div class="nav"><button class="nb" id="nb">◁</button><button class="nb" id="nh"><span class="ring"></span></button><button class="nb" id="nl">▢</button></div>
 <script>
-const SEQ=Array.of("3","1","4","2"),PK="qn_pub",VK="qn_vault",SL=String.fromCharCode(47);
-const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
-const DEF_WP="linear-gradient(160deg,#1b2845,#274060 45%,#4a6fa5)";
-const WPS=Array.of(DEF_WP,"linear-gradient(160deg,#141e30,#243b55)","linear-gradient(160deg,#2c1654,#7b2cbf)","linear-gradient(160deg,#134e5e,#71b280)");
-const SYS_IC=Array.of({k:"p1",n:"加密筆記",d:"📝",c:"c1"},{k:"p2",n:"待辦清單",d:"✅",c:"c2"},{k:"p3",n:"私人書籤",d:"🔗",c:"c3"},{k:"p4",n:"設定",d:"⚙️",c:"c4"},{k:"lk",n:"鎖定返回",d:"🔒",c:"c4"});
-const empty=()=>({note:"",todos:new Array(),links:new Array(),wp:"",ic:{}});
-let buf=new Array(),key=null,data=empty(),ht=null;
-$("pn").value=localStorage.getItem(PK)||"";
-$("pn").oninput=()=>localStorage.setItem(PK,$("pn").value);
-const b64=u=>btoa(String.fromCharCode(...u)),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function dk(p,s){const k=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,Array.of("deriveKey"));return crypto.subtle.deriveKey({name:"PBKDF2",salt:s,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,Array.of("encrypt","decrypt"));}
-async function save(){if(!key)return;const r=JSON.parse(localStorage.getItem(VK)||"{}"),iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,enc.encode(JSON.stringify(data)));r.iv=b64(iv);r.c=b64(new Uint8Array(c));localStorage.setItem(VK,JSON.stringify(r));$("vs").textContent="已加密儲存";$("ss").textContent="已加密更新";}
-</script>
+const $=i=>document.getElementById(i),S=String.fromCharCode(47),P="https:"+S+S,SEQ=Array.of("3","1","4","2"),PK="qn_pub",VK="qn_vault";
+const DWP="linear-gradient(160deg,#1b2845,#274060 45%,#4a6fa5)";
+const WPS=Array.of(DWP,"linear-gradient(160deg,#141e30,#243b55)","linear-gradient(160deg,#2c1654,#7b2cbf)","linear-gradient(160deg,#134e5e,#71b280)");
+const SYS=Array.of(Array.of("p1","加密筆記","📝","c1"),Array.of("p2","待辦清單","✅","c2"),Array.of("p3","私人書籤","🔗","c3"),Array.of("p4","設定","⚙️","c4"),Array.of("lk","鎖定返回","🔒","c4"));
+const E=new TextEncoder(),D=new TextDecoder(),emp=()=>({note:"",todos:new Array(),links:new Array(),wp:"",ic:{}});
+let buf=new Array(),key=null,dt=emp(),ht=null;
+$("pn").value=localStorage.getItem(PK)||"";$("pn").oninput=()=>localStorage.setItem(PK,$("pn").value);
+const b64=u=>btoa(String.fromCharCode(...u)),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+async function dk(p,s){const k=await crypto.subtle.importKey("raw",E.encode(p),"PBKDF2",false,Array.of("deriveKey"));return crypto.subtle.deriveKey({name:"PBKDF2",salt:s,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,Array.of("encrypt","decrypt"));}
+async function save(){if(!key)return;const r=JSON.parse(localStorage.getItem(VK)||"{}"),iv=crypto.getRandomValues(new Uint8Array(12));r.iv=b64(iv);r.c=b64(new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,E.encode(JSON.stringify(dt)))));localStorage.setItem(VK,JSON.stringify(r));$("vs").textContent=$("sm").textContent="已加密儲存";}
+function emb(u){const b=P+"www.youtube"+".com"+S+"embed"+S;if(u.includes("youtu.be"+S))return b+u.split("youtu.be"+S).at(1).slice(0,11)+"?playsinline=1";if(u.includes("youtube.com")){for(const m of Array.of("watch?v=","shorts"+S,"live"+S,"embed"+S))if(u.includes(m))return b+u.split(m).at(1).slice(0,11)+"?playsinline=1";if(u.includes("list="))return b+"videoseries?list="+u.split("list=").at(1).split("&").at(0);}return u;}
+function pic(el,v,fb){if(v&&v.startsWith("data:")){el.textContent="";el.style.backgroundImage="url("+v+")";}else{el.style.backgroundImage="";el.textContent=v||fb;}}
+function wp(){const w=dt.wp||DWP;$("sec").style.backgroundImage=w.startsWith("data:")?"url("+w+")":w;}
+function img(f,mx,q){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,mx/Math.max(im.width,im.height)),c=mk("canvas");c.width=Math.max(1,im.width*s|0);c.height=Math.max(1,im.height*s|0);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q));};im.src=r.result;};r.readAsDataURL(f);});}
+function openW(lb,u){home(1);$("wt").textContent=lb;$("wx").href=u;$("wf").src=emb(u);$("pw").classList.remove("h");}
+function home(hide){$("wf").src="about:blank";Array.of("p1","p2","p3","p4","pw").forEach(i=>$(i).classList.add("h"));$("hg").classList.toggle("h",!!hide);}
+function lock(){buf=new Array();key=null;dt=emp();$("sn").value="";home();$("sec").classList.add("h");$("pub").classList.remove("h");}
+function draw(){
+  </script>
 </body>
 </html>
+
