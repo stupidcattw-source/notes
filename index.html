@@ -16,7 +16,7 @@ body{margin:0;min-height:100vh;background:#f5f5f7;color:#1d1d1f;padding-bottom:6
 h1{font-size:20px;margin:0 0 8px}
 .st{font-size:13px;color:#6e6e73;margin-bottom:14px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.pb{border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:600;background:#e8e8ed}
+.pb{border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:600;background:#e8e8ed;color:#1d1d1f}
 textarea,input{width:100%;border:1px solid #d2d2d7;border-radius:12px;padding:11px;font-size:15px}
 textarea{min-height:160px}
 .ios{min-height:100vh;padding:48px 20px 84px;background:linear-gradient(160deg,#1b2845,#274060 45%,#4a6fa5);color:#fff}
@@ -33,10 +33,10 @@ textarea{min-height:160px}
 .web-title{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .web-frame{flex:1;width:100%;border:0;background:#fff}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.bp{border:0;border-radius:10px;background:#0071e3;color:#fff;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none}
-.bg{border:0;border-radius:10px;background:#e5e5ea;color:#1d1d1f;padding:7px 12px;font-size:13px;text-decoration:none}
+.bp{border:0;border-radius:10px;background:#0071e3;color:#fff;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.bg{border:0;border-radius:10px;background:#e5e5ea;color:#1d1d1f;padding:7px 12px;font-size:13px;text-decoration:none;white-space:nowrap}
 .li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e5e5ea;font-size:14px}
-.lk{background:none;border:0;color:#0071e3;font-size:14px;padding:0;text-align:left;word-break:break-all}
+.lk{background:none;border:0;color:#0071e3;font-size:14px;padding:0;text-align:left;word-break:break-all;flex:1}
 .nav{position:fixed;left:0;right:0;bottom:0;height:60px;padding-bottom:env(safe-area-inset-bottom);background:rgba(18,18,22,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;justify-content:space-around;align-items:center;z-index:99}
 .nb{background:none;border:0;color:#f5f5f7;font-size:20px;width:64px;height:44px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
 .nb:active{opacity:.5}
@@ -74,8 +74,8 @@ textarea{min-height:160px}
   </div>
   <div id="p3" class="pan h">
     <div class="row"><strong>私人書籤</strong><button type="button" class="bg" data-b>回桌面</button></div>
-    <input id="lt" placeholder="名稱" style="margin-bottom:8px">
-    <div class="row"><input id="lu" placeholder="https://..."><button type="button" class="bp" id="al">儲存</button></div>
+    <input id="lt" placeholder="名稱（選填）" style="margin-bottom:8px">
+    <div class="row"><input id="lu" placeholder="貼上網址或 YouTube 連結"><button type="button" class="bp" id="al">儲存</button></div>
     <div id="ll"></div>
   </div>
   <div id="pw" class="web-pan h">
@@ -84,13 +84,13 @@ textarea{min-height:160px}
       <span id="wt" class="web-title"></span>
       <a id="wx" class="bp" target="_blank" rel="noopener noreferrer">外部開啟</a>
     </div>
-    <iframe id="wf" class="web-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    <iframe id="wf" class="web-frame" allow="fullscreen; autoplay; picture-in-picture"></iframe>
   </div>
 </div>
 <div class="nav">
   <button type="button" class="nb" id="navBack" aria-label="返回">◁</button>
   <button type="button" class="nb" id="navHome" aria-label="第二系統主畫面"><span class="home-ring"></span></button>
-  <button type="button" class="nb" id="navLock" aria-label="切換空間">▢</button>
+  <button type="button" class="nb" id="navLock" aria-label="鎖定空間">▢</button>
 </div>
 <script>
 const SEQ=["3","1","4","2"],PK="qn_pub",VK="qn_vault";
@@ -113,19 +113,26 @@ async function save(){
   localStorage.setItem(VK,JSON.stringify(r));
   $("vs").textContent="已加密儲存";
 }
+function toEmbed(url){
+  const v=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+  if(v)return "https://youtube.com"+v[1]+"?playsinline=1";
+  const pl=url.match(/[?&]list=([\w-]+)/);
+  if(pl&&url.includes("youtube"))return "https://youtube.com"+pl[1];
+  return url;
+}
 function openWeb(label,url){
   $("hg").classList.add("h");
   Array.of("p1","p2","p3").forEach(id=>$(id).classList.add("h"));
   $("wt").textContent=label;
   $("wx").href=url;
-  $("wf").src=url;
+  $("wf").src=toEmbed(url);
   $("pw").classList.remove("h");
 }
 function draw(){
   $("tl").innerHTML="";
   data.todos.forEach((t,i)=>{
     const d=document.createElement("div"),s=document.createElement("span"),b=document.createElement("button");
-    d.className="li";s.textContent=t;b.className="bg";b.textContent="刪除";
+    d.type="div";d.className="li";s.textContent=t;b.type="button";b.className="bg";b.textContent="刪除";
     b.onclick=async()=>{data.todos.splice(i,1);draw();await save();};
     d.append(s,b);$("tl").append(d);
   });
@@ -170,16 +177,3 @@ async function openSec(p){
     }
     key=k;
   }
-  $("sn").value=data.note;draw();home();
-  $("pub").classList.add("h");$("sec").classList.remove("h");
-}
-const nh=$("navHome");
-const clearHold=()=>{if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}};
-nh.addEventListener("pointerdown",()=>{
-  if(key){$("pub").classList.add("h");$("sec").classList.remove("h");home();return;}
-  clearHold();
-  holdTimer=setTimeout(()=>{holdTimer=null;openSec(SEQ.join("-"));},2000);
-});
-</script>
-</body>
-</html>
