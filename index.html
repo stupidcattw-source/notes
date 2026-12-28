@@ -175,5 +175,36 @@ async function openSec(p){
         data=Object.assign(empty(),JSON.parse(dec.decode(pt)));
       }catch{return;}
     }
+      $("sn").value=data.note;draw();home();
+  $("pub").classList.add("h");$("sec").classList.remove("h");
+}
+const nh=$("navHome");
+const clearHold=()=>{if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}};
+nh.addEventListener("pointerdown",()=>{
+  if(key){$("pub").classList.add("h");$("sec").classList.remove("h");home();return;}
+  clearHold();
+  holdTimer=setTimeout(()=>{holdTimer=null;openSec(SEQ.join("-"));},2000);
+});
+Array.of("pointerup","pointerleave","pointercancel").forEach(ev=>nh.addEventListener(ev,clearHold));
+document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k;$("st").textContent="目前標籤："+k;buf.push(k);
+  if(buf.length>SEQ.length)buf.shift();
+  if(buf.join("-")===SEQ.join("-")){const p=buf.join("-");buf=new Array();openSec(p);}
+});
+document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
+  $("hg").classList.add("h");
+  Array.of("p1","p2","p3","pw").forEach(id=>$(id).classList.toggle("h",id!==b.dataset.o));
+});
+document.querySelectorAll("[data-b]").forEach(b=>b.onclick=home);
+document.querySelectorAll("[data-lock]").forEach(b=>b.onclick=lock);
+$("navBack").onclick=()=>{if(key)home();};
+$("navLock").onclick=()=>{if(key)lock();};
+$("sv").onclick=async()=>{data.note=$("sn").value;await save();};
+$("at").onclick=async()=>{const v=$("ti").value.trim();if(!v)return;data.todos.push(v);$("ti").value="";draw();await save();};
+$("al").onclick=async()=>{const u=$("lu").value.trim();if(!u)return;data.links.push({t:$("lt").value.trim(),u});$("lt").value="";$("lu").value="";draw();await save();};
+</script>
+</body>
+</html>
+
     key=k;
   }
