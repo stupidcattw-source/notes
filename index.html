@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="快速筆記">
+<link rel="apple-touch-icon" href="icon.png">
 <title>快速筆記</title>
 <style>
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
-body{margin:0;min-height:100vh;background:#f5f5f7;color:#1d1d1f}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;-webkit-touch-callout:none}
+body{margin:0;min-height:100vh;background:#f5f5f7;color:#1d1d1f;padding-bottom:68px}
 .h{display:none!important}
 .wrap{padding:28px 18px;max-width:460px;margin:0 auto}
 .card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
@@ -18,21 +19,24 @@ h1{font-size:20px;margin:0 0 8px}
 .pb{border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:600;background:#e8e8ed}
 textarea,input{width:100%;border:1px solid #d2d2d7;border-radius:12px;padding:11px;font-size:15px}
 textarea{min-height:160px}
-.ios{min-height:100vh;padding:48px 20px 26px;background:linear-gradient(160deg,#1b2845,#274060 45%,#4a6fa5);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.ios{min-height:100vh;padding:48px 20px 84px;background:linear-gradient(160deg,#1b2845,#274060 45%,#4a6fa5);color:#fff}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;padding:0;font-size:11px}
-.ico{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;padding:0;font-size:11px;text-decoration:none;text-align:center}
+.ico{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
 .c1{background:linear-gradient(145deg,#ffd60a,#ff9f0a)}
 .c2{background:linear-gradient(145deg,#30d158,#0a84ff)}
 .c3{background:linear-gradient(145deg,#5e5ce6,#bf5af2)}
 .c4{background:linear-gradient(145deg,#636366,#3a3a3c)}
-.dock{background:rgba(255,255,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px;padding:12px;display:flex;justify-content:space-around}
 .pan{background:rgba(255,255,255,.96);color:#1d1d1f;border-radius:18px;padding:16px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .bp{border:0;border-radius:10px;background:#0071e3;color:#fff;padding:9px 14px;font-size:14px;font-weight:600}
 .bg{border:0;border-radius:10px;background:#e5e5ea;color:#1d1d1f;padding:7px 12px;font-size:13px}
 .li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e5ea;font-size:14px}
 .li a{color:#0071e3;text-decoration:none;word-break:break-all}
+.nav{position:fixed;left:0;right:0;bottom:0;height:60px;padding-bottom:env(safe-area-inset-bottom);background:rgba(18,18,22,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;justify-content:space-around;align-items:center;z-index:99}
+.nb{background:none;border:0;color:#f5f5f7;font-size:20px;width:64px;height:44px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
+.nb:active{opacity:.5}
+.home-ring{width:22px;height:22px;border:2.4px solid #f5f5f7;border-radius:50%}
 </style>
 </head>
 <body>
@@ -48,42 +52,39 @@ textarea{min-height:160px}
   <textarea id="pn" placeholder="寫下一般備忘錄..."></textarea>
 </div></div>
 <div id="sec" class="ios h">
-  <div>
-    <div id="hg" class="g4">
-      <button type="button" class="tile" data-o="p1"><div class="ico c1">📝</div>加密筆記</button>
-      <button type="button" class="tile" data-o="p2"><div class="ico c2">✅</div>待辦清單</button>
-      <button type="button" class="tile" data-o="p3"><div class="ico c3">🔗</div>私人書籤</button>
-      <button type="button" class="tile" data-lock><div class="ico c4">🔒</div>鎖定返回</button>
-    </div>
-    <div id="p1" class="pan h">
-      <div class="row"><strong>加密筆記</strong><button type="button" class="bg" data-b>回桌面</button></div>
-      <textarea id="sn" placeholder="輸入私密文字..."></textarea>
-      <div class="row" style="margin:10px 0 0"><span id="vs" style="font-size:12px;color:#6e6e73">已解密</span><button type="button" class="bp" id="sv">加密儲存</button></div>
-    </div>
-    <div id="p2" class="pan h">
-      <div class="row"><strong>私密待辦</strong><button type="button" class="bg" data-b>回桌面</button></div>
-      <div class="row"><input id="ti" placeholder="新增待辦..."><button type="button" class="bp" id="at">新增</button></div>
-      <div id="tl"></div>
-    </div>
-    <div id="p3" class="pan h">
-      <div class="row"><strong>私人書籤</strong><button type="button" class="bg" data-b>回桌面</button></div>
-      <input id="lt" placeholder="名稱" style="margin-bottom:8px">
-      <div class="row"><input id="lu" placeholder="https://..."><button type="button" class="bp" id="al">儲存</button></div>
-      <div id="ll"></div>
-    </div>
+  <div id="hg" class="g4">
+    <button type="button" class="tile" data-o="p1"><div class="ico c1">📝</div>加密筆記</button>
+    <button type="button" class="tile" data-o="p2"><div class="ico c2">✅</div>待辦清單</button>
+    <button type="button" class="tile" data-o="p3"><div class="ico c3">🔗</div>私人書籤</button>
+    <button type="button" class="tile" data-lock><div class="ico c4">🔒</div>鎖定返回</button>
   </div>
-  <div class="dock">
-    <button type="button" class="tile" data-o="p1"><div class="ico c1">📝</div></button>
-    <button type="button" class="tile" data-o="p2"><div class="ico c2">✅</div></button>
-    <button type="button" class="tile" data-o="p3"><div class="ico c3">🔗</div></button>
-    <button type="button" class="tile" data-lock><div class="ico c4">🔒</div></button>
+  <div id="p1" class="pan h">
+    <div class="row"><strong>加密筆記</strong><button type="button" class="bg" data-b>回桌面</button></div>
+    <textarea id="sn" placeholder="輸入私密文字..."></textarea>
+    <div class="row" style="margin:10px 0 0"><span id="vs" style="font-size:12px;color:#6e6e73">已解密</span><button type="button" class="bp" id="sv">加密儲存</button></div>
   </div>
+  <div id="p2" class="pan h">
+    <div class="row"><strong>私密待辦</strong><button type="button" class="bg" data-b>回桌面</button></div>
+    <div class="row"><input id="ti" placeholder="新增待辦..."><button type="button" class="bp" id="at">新增</button></div>
+    <div id="tl"></div>
+  </div>
+  <div id="p3" class="pan h">
+    <div class="row"><strong>私人書籤</strong><button type="button" class="bg" data-b>回桌面</button></div>
+    <input id="lt" placeholder="名稱" style="margin-bottom:8px">
+    <div class="row"><input id="lu" placeholder="https://..."><button type="button" class="bp" id="al">儲存</button></div>
+    <div id="ll"></div>
+  </div>
+</div>
+<div class="nav">
+  <button type="button" class="nb" id="navBack" aria-label="返回">◁</button>
+  <button type="button" class="nb" id="navHome" aria-label="第二系統主畫面"><span class="home-ring"></span></button>
+  <button type="button" class="nb" id="navLock" aria-label="切換空間">▢</button>
 </div>
 <script>
 const SEQ=["3","1","4","2"],PK="qn_pub",VK="qn_vault";
 const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
 const empty=()=>({note:"",todos:new Array(),links:new Array()});
-let buf=new Array(),key=null,data=empty();
+let buf=new Array(),key=null,data=empty(),holdTimer=null;
 $("pn").value=localStorage.getItem(PK)||"";
 $("pn").oninput=()=>localStorage.setItem(PK,$("pn").value);
 const b64=u=>btoa(String.fromCharCode(...u));
@@ -109,10 +110,15 @@ function draw(){
     d.append(s,b);$("tl").append(d);
   });
   $("ll").innerHTML="";
+  document.querySelectorAll("#hg .dyn").forEach(el=>el.remove());
   data.links.forEach((o,i)=>{
+    const u=/^https?:\/\//i.test(o.u)?o.u:"https://"+o.u,lb=o.t||o.u;
+    const tile=document.createElement("a"),ic=document.createElement("div");
+    tile.className="tile dyn";tile.href=u;
+    ic.className="ico c3";ic.textContent=lb.slice(0,1).toUpperCase();
+    tile.append(ic,document.createTextNode(lb));$("hg").append(tile);
     const d=document.createElement("div"),a=document.createElement("a"),b=document.createElement("button");
-    d.className="li";a.textContent=o.t||o.u;a.href=/^https?:\/\//i.test(o.u)?o.u:"https://"+o.u;
-    a.target="_blank";a.rel="noopener noreferrer";b.className="bg";b.textContent="刪除";
+    d.className="li";a.textContent=lb;a.href=u;b.className="bg";b.textContent="刪除";
     b.onclick=async()=>{data.links.splice(i,1);draw();await save();};
     d.append(a,b);$("ll").append(d);
   });
@@ -144,6 +150,14 @@ async function openSec(p){
   $("sn").value=data.note;draw();home();
   $("pub").classList.add("h");$("sec").classList.remove("h");
 }
+const nh=$("navHome");
+const clearHold=()=>{if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}};
+nh.addEventListener("pointerdown",()=>{
+  if(key){$("pub").classList.add("h");$("sec").classList.remove("h");home();return;}
+  clearHold();
+  holdTimer=setTimeout(()=>{holdTimer=null;openSec(SEQ.join("-"));},2000);
+});
+Array.of("pointerup","pointerleave","pointercancel").forEach(ev=>nh.addEventListener(ev,clearHold));
 document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
   const k=b.dataset.k;$("st").textContent="目前標籤："+k;buf.push(k);
   if(buf.length>SEQ.length)buf.shift();
@@ -155,6 +169,8 @@ document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
 });
 document.querySelectorAll("[data-b]").forEach(b=>b.onclick=home);
 document.querySelectorAll("[data-lock]").forEach(b=>b.onclick=lock);
+$("navBack").onclick=()=>{if(key)home();};
+$("navLock").onclick=()=>{if(key)lock();};
 $("sv").onclick=async()=>{data.note=$("sn").value;await save();};
 $("at").onclick=async()=>{const v=$("ti").value.trim();if(!v)return;data.todos.push(v);$("ti").value="";draw();await save();};
 $("al").onclick=async()=>{const u=$("lu").value.trim();if(!u)return;data.links.push({t:$("lt").value.trim(),u});$("lt").value="";$("lu").value="";draw();await save();};
