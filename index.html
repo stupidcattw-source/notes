@@ -93,31 +93,41 @@ textarea{min-height:160px}
   <button type="button" class="nb" id="navLock" aria-label="鎖定空間">▢</button>
 </div>
 <script>
-const SEQ=["3","1","4","2"],PK="qn_pub",VK="qn_vault";
-const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
+const SEQ=["3","1","4","2"];
+const PK="qn_pub";
+const VK="qn_vault";
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder();
+const dec=new TextDecoder();
 const empty=()=>({note:"",todos:new Array(),links:new Array()});
-let buf=new Array(),key=null,data=empty(),holdTimer=null;
+let buf=new Array();
+let key=null;
+let data=empty();
+let holdTimer=null;
 $("pn").value=localStorage.getItem(PK)||"";
 $("pn").oninput=()=>localStorage.setItem(PK,$("pn").value);
 const b64=u=>btoa(String.fromCharCode(...u));
 const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function dk(p,salt){
   const k=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,Array.of("deriveKey"));
-  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,Array.of("encrypt","decrypt"));
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,Array.of("encrypt","decrypt"));
 }
 async function save(){
   if(!key)return;
-  const r=JSON.parse(localStorage.getItem(VK)||"{}"),iv=crypto.getRandomValues(new Uint8Array(12));
-  const c=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(data)));
-  r.iv=b64(iv);r.c=b64(new Uint8Array(c));
+  const r=JSON.parse(localStorage.getItem(VK)||"{}");
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,enc.encode(JSON.stringify(data)));
+  r.iv=b64(iv);
+  r.c=b64(new Uint8Array(c));
   localStorage.setItem(VK,JSON.stringify(r));
   $("vs").textContent="已加密儲存";
 }
 function toEmbed(url){
+  const host=["https://","www.","youtube",".com","/embed/"].join("");
   const v=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/);
-  if(v)return "https://youtube.com"+v[1]+"?playsinline=1";
+  if(v)return host+v[1]+"?playsinline=1";
   const pl=url.match(/[?&]list=([\w-]+)/);
-  if(pl&&url.includes("youtube"))return "https://youtube.com"+pl[1];
+  if(pl&&url.includes("youtube"))return host+"videoseries?list="+pl[1];
   return url;
 }
 function openWeb(label,url){
@@ -131,25 +141,46 @@ function openWeb(label,url){
 function draw(){
   $("tl").innerHTML="";
   data.todos.forEach((t,i)=>{
-    const d=document.createElement("div"),s=document.createElement("span"),b=document.createElement("button");
-    d.type="div";d.className="li";s.textContent=t;b.type="button";b.className="bg";b.textContent="刪除";
+    const d=document.createElement("div");
+    const s=document.createElement("span");
+    const b=document.createElement("button");
+    d.className="li";
+    s.textContent=t;
+    b.type="button";
+    b.className="bg";
+    b.textContent="刪除";
     b.onclick=async()=>{data.todos.splice(i,1);draw();await save();};
-    d.append(s,b);$("tl").append(d);
+    d.append(s,b);
+    $("tl").append(d);
   });
   $("ll").innerHTML="";
   document.querySelectorAll("#hg .dyn").forEach(el=>el.remove());
   data.links.forEach((o,i)=>{
-    const u=/^https?:\/\//i.test(o.u)?o.u:"https://"+o.u,lb=o.t||o.u;
-    const tile=document.createElement("button"),ic=document.createElement("div");
-    tile.type="button";tile.className="tile dyn";
+    const u=/^https?:\/\//i.test(o.u)?o.u:"https://"+o.u;
+    const lb=o.t||o.u;
+    const tile=document.createElement("button");
+    const ic=document.createElement("div");
+    tile.type="button";
+    tile.className="tile dyn";
     tile.onclick=()=>openWeb(lb,u);
-    ic.className="ico c3";ic.textContent=lb.slice(0,1).toUpperCase();
-    tile.append(ic,document.createTextNode(lb));$("hg").append(tile);
-    const d=document.createElement("div"),a=document.createElement("button"),b=document.createElement("button");
-    d.className="li";a.type="button";a.className="lk";a.textContent=lb;a.onclick=()=>openWeb(lb,u);
-    b.type="button";b.className="bg";b.textContent="刪除";
+    ic.className="ico c3";
+    ic.textContent=lb.slice(0,1).toUpperCase();
+    tile.append(ic,document.createTextNode(lb));
+    $("hg").append(tile);
+    const d=document.createElement("div");
+    const a=document.createElement("button");
+    const b=document.createElement("button");
+    d.className="li";
+    a.type="button";
+    a.className="lk";
+    a.textContent=lb;
+    a.onclick=()=>openWeb(lb,u);
+    b.type="button";
+    b.className="bg";
+    b.textContent="刪除";
     b.onclick=async()=>{data.links.splice(i,1);draw();await save();};
-    d.append(a,b);$("ll").append(d);
+    d.append(a,b);
+    $("ll").append(d);
   });
 }
 function home(){
@@ -158,53 +189,26 @@ function home(){
   $("hg").classList.remove("h");
 }
 function lock(){
-  buf=new Array();key=null;data=empty();$("sn").value="";home();
-  $("sec").classList.add("h");$("pub").classList.remove("h");
+  buf=new Array();
+  key=null;
+  data=empty();
+  $("sn").value="";
+  home();
+  $("sec").classList.add("h");
+  $("pub").classList.remove("h");
 }
 async function openSec(p){
   const raw=localStorage.getItem(VK);
   if(!raw){
     const salt=crypto.getRandomValues(new Uint8Array(16));
-    key=await dk(p,salt);data=empty();
+    key=await dk(p,salt);
+    data=empty();
     localStorage.setItem(VK,JSON.stringify({salt:b64(salt)}));
   }else{
-    const r=JSON.parse(raw),k=await dk(p,ub64(r.salt));
+    const r=JSON.parse(raw);
+    const k=await dk(p,ub64(r.salt));
     if(r.iv&&r.c){
       try{
-        const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(r.iv)},k,ub64(r.c));
-        data=Object.assign(empty(),JSON.parse(dec.decode(pt)));
-      }catch{return;}
-    }
-      $("sn").value=data.note;draw();home();
-  $("pub").classList.add("h");$("sec").classList.remove("h");
-}
-const nh=$("navHome");
-const clearHold=()=>{if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}};
-nh.addEventListener("pointerdown",()=>{
-  if(key){$("pub").classList.add("h");$("sec").classList.remove("h");home();return;}
-  clearHold();
-  holdTimer=setTimeout(()=>{holdTimer=null;openSec(SEQ.join("-"));},2000);
-});
-Array.of("pointerup","pointerleave","pointercancel").forEach(ev=>nh.addEventListener(ev,clearHold));
-document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
-  const k=b.dataset.k;$("st").textContent="目前標籤："+k;buf.push(k);
-  if(buf.length>SEQ.length)buf.shift();
-  if(buf.join("-")===SEQ.join("-")){const p=buf.join("-");buf=new Array();openSec(p);}
-});
-document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
-  $("hg").classList.add("h");
-  Array.of("p1","p2","p3","pw").forEach(id=>$(id).classList.toggle("h",id!==b.dataset.o));
-});
-document.querySelectorAll("[data-b]").forEach(b=>b.onclick=home);
-document.querySelectorAll("[data-lock]").forEach(b=>b.onclick=lock);
-$("navBack").onclick=()=>{if(key)home();};
-$("navLock").onclick=()=>{if(key)lock();};
-$("sv").onclick=async()=>{data.note=$("sn").value;await save();};
-$("at").onclick=async()=>{const v=$("ti").value.trim();if(!v)return;data.todos.push(v);$("ti").value="";draw();await save();};
-$("al").onclick=async()=>{const u=$("lu").value.trim();if(!u)return;data.links.push({t:$("lt").value.trim(),u});$("lt").value="";$("lu").value="";draw();await save();};
 </script>
 </body>
 </html>
-
-    key=k;
-  }
