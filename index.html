@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="快速筆記">
+<title>快速筆記</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
+body{margin:0;min-height:100vh;background:#f5f5f7;color:#1d1d1f}
+.h{display:none!important}
+.wrap{padding:28px 18px;max-width:460px;margin:0 auto}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+h1{font-size:20px;margin:0 0 8px}
+.st{font-size:13px;color:#6e6e73;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.pb{border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:600;background:#e8e8ed}
+textarea,input{width:100%;border:1px solid #d2d2d7;border-radius:12px;padding:11px;font-size:15px}
+textarea{min-height:160px}
+.ios{min-height:100vh;padding:48px 20px 26px;background:linear-gradient(160deg,#1b2845,#274060 45%,#4a6fa5);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;padding:0;font-size:11px}
+.ico{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:25px}
+.c1{background:linear-gradient(145deg,#ffd60a,#ff9f0a)}
+.c2{background:linear-gradient(145deg,#30d158,#0a84ff)}
+.c3{background:linear-gradient(145deg,#5e5ce6,#bf5af2)}
+.c4{background:linear-gradient(145deg,#636366,#3a3a3c)}
+.dock{background:rgba(255,255,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px;padding:12px;display:flex;justify-content:space-around}
+.pan{background:rgba(255,255,255,.96);color:#1d1d1f;border-radius:18px;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.bp{border:0;border-radius:10px;background:#0071e3;color:#fff;padding:9px 14px;font-size:14px;font-weight:600}
+.bg{border:0;border-radius:10px;background:#e5e5ea;color:#1d1d1f;padding:7px 12px;font-size:13px}
+.li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e5ea;font-size:14px}
+.li a{color:#0071e3;text-decoration:none;word-break:break-all}
+</style>
+</head>
+<body>
+<div id="pub" class="wrap"><div class="card">
+  <h1>快速筆記</h1>
+  <div id="st" class="st">點選編號切換常用標籤</div>
+  <div class="g2">
+    <button type="button" class="pb" data-k="1">標籤 1</button>
+    <button type="button" class="pb" data-k="2">標籤 2</button>
+    <button type="button" class="pb" data-k="3">標籤 3</button>
+    <button type="button" class="pb" data-k="4">標籤 4</button>
+  </div>
+  <textarea id="pn" placeholder="寫下一般備忘錄..."></textarea>
+</div></div>
+<div id="sec" class="ios h">
+  <div>
+    <div id="hg" class="g4">
+      <button type="button" class="tile" data-o="p1"><div class="ico c1">📝</div>加密筆記</button>
+      <button type="button" class="tile" data-o="p2"><div class="ico c2">✅</div>待辦清單</button>
+      <button type="button" class="tile" data-o="p3"><div class="ico c3">🔗</div>私人書籤</button>
+      <button type="button" class="tile" data-lock><div class="ico c4">🔒</div>鎖定返回</button>
+    </div>
+    <div id="p1" class="pan h">
+      <div class="row"><strong>加密筆記</strong><button type="button" class="bg" data-b>回桌面</button></div>
+      <textarea id="sn" placeholder="輸入私密文字..."></textarea>
+      <div class="row" style="margin:10px 0 0"><span id="vs" style="font-size:12px;color:#6e6e73">已解密</span><button type="button" class="bp" id="sv">加密儲存</button></div>
+    </div>
+    <div id="p2" class="pan h">
+      <div class="row"><strong>私密待辦</strong><button type="button" class="bg" data-b>回桌面</button></div>
+      <div class="row"><input id="ti" placeholder="新增待辦..."><button type="button" class="bp" id="at">新增</button></div>
+      <div id="tl"></div>
+    </div>
+    <div id="p3" class="pan h">
+      <div class="row"><strong>私人書籤</strong><button type="button" class="bg" data-b>回桌面</button></div>
+      <input id="lt" placeholder="名稱" style="margin-bottom:8px">
+      <div class="row"><input id="lu" placeholder="https://..."><button type="button" class="bp" id="al">儲存</button></div>
+      <div id="ll"></div>
+    </div>
+  </div>
+  <div class="dock">
+    <button type="button" class="tile" data-o="p1"><div class="ico c1">📝</div></button>
+    <button type="button" class="tile" data-o="p2"><div class="ico c2">✅</div></button>
+    <button type="button" class="tile" data-o="p3"><div class="ico c3">🔗</div></button>
+    <button type="button" class="tile" data-lock><div class="ico c4">🔒</div></button>
+  </div>
+</div>
+<script>
+const SEQ=["3","1","4","2"],PK="qn_pub",VK="qn_vault";
+const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
+const empty=()=>({note:"",todos:new Array(),links:new Array()});
+let buf=new Array(),key=null,data=empty();
+$("pn").value=localStorage.getItem(PK)||"";
+$("pn").oninput=()=>localStorage.setItem(PK,$("pn").value);
+const b64=u=>btoa(String.fromCharCode(...u));
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dk(p,salt){
+  const k=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,Array.of("deriveKey"));
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,Array.of("encrypt","decrypt"));
+}
+async function save(){
+  if(!key)return;
+  const r=JSON.parse(localStorage.getItem(VK)||"{}"),iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(data)));
+  r.iv=b64(iv);r.c=b64(new Uint8Array(c));
+  localStorage.setItem(VK,JSON.stringify(r));
+  $("vs").textContent="已加密儲存";
+}
+function draw(){
+  $("tl").innerHTML="";
+  data.todos.forEach((t,i)=>{
+    const d=document.createElement("div"),s=document.createElement("span"),b=document.createElement("button");
+    d.className="li";s.textContent=t;b.className="bg";b.textContent="刪除";
+    b.onclick=async()=>{data.todos.splice(i,1);draw();await save();};
+    d.append(s,b);$("tl").append(d);
+  });
+  $("ll").innerHTML="";
+  data.links.forEach((o,i)=>{
+    const d=document.createElement("div"),a=document.createElement("a"),b=document.createElement("button");
+    d.className="li";a.textContent=o.t||o.u;a.href=/^https?:\/\//i.test(o.u)?o.u:"https://"+o.u;
+    a.target="_blank";a.rel="noopener noreferrer";b.className="bg";b.textContent="刪除";
+    b.onclick=async()=>{data.links.splice(i,1);draw();await save();};
+    d.append(a,b);$("ll").append(d);
+  });
+}
+function home(){
+  Array.of("p1","p2","p3").forEach(id=>$(id).classList.add("h"));
+  $("hg").classList.remove("h");
+}
+function lock(){
+  buf=new Array();key=null;data=empty();$("sn").value="";home();
+  $("sec").classList.add("h");$("pub").classList.remove("h");
+}
+async function openSec(p){
+  const raw=localStorage.getItem(VK);
+  if(!raw){
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    key=await dk(p,salt);data=empty();
+    localStorage.setItem(VK,JSON.stringify({salt:b64(salt)}));
+  }else{
+    const r=JSON.parse(raw),k=await dk(p,ub64(r.salt));
+    if(r.iv&&r.c){
+      try{
+        const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(r.iv)},k,ub64(r.c));
+        data=Object.assign(empty(),JSON.parse(dec.decode(pt)));
+      }catch{return;}
+    }
+    key=k;
+  }
+  $("sn").value=data.note;draw();home();
+  $("pub").classList.add("h");$("sec").classList.remove("h");
+}
+document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k;$("st").textContent="目前標籤："+k;buf.push(k);
+  if(buf.length>SEQ.length)buf.shift();
+  if(buf.join("-")===SEQ.join("-")){const p=buf.join("-");buf=new Array();openSec(p);}
+});
+document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
+  $("hg").classList.add("h");
+  Array.of("p1","p2","p3").forEach(id=>$(id).classList.toggle("h",id!==b.dataset.o));
+});
+document.querySelectorAll("[data-b]").forEach(b=>b.onclick=home);
+document.querySelectorAll("[data-lock]").forEach(b=>b.onclick=lock);
+$("sv").onclick=async()=>{data.note=$("sn").value;await save();};
+$("at").onclick=async()=>{const v=$("ti").value.trim();if(!v)return;data.todos.push(v);$("ti").value="";draw();await save();};
+$("al").onclick=async()=>{const u=$("lu").value.trim();if(!u)return;data.links.push({t:$("lt").value.trim(),u});$("lt").value="";$("lu").value="";draw();await save();};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)lock();});
+</script>
+</body>
+</html>
