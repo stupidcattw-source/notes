@@ -21,7 +21,7 @@ textarea,input{width:100%;border:1px solid #d2d2d7;border-radius:12px;padding:11
 textarea{min-height:160px}
 .ios{min-height:100vh;padding:48px 20px 84px;background:linear-gradient(160deg,#1b2845,#274060 45%,#4a6fa5);color:#fff}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;padding:0;font-size:11px;text-decoration:none;text-align:center}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;padding:0;font-size:11px;text-align:center}
 .ico{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
 .c1{background:linear-gradient(145deg,#ffd60a,#ff9f0a)}
 .c2{background:linear-gradient(145deg,#30d158,#0a84ff)}
@@ -34,12 +34,11 @@ textarea{min-height:160px}
 .web-frame{flex:1;width:100%;border:0;background:#fff}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .bp{border:0;border-radius:10px;background:#0071e3;color:#fff;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
-.bg{border:0;border-radius:10px;background:#e5e5ea;color:#1d1d1f;padding:7px 12px;font-size:13px;text-decoration:none;white-space:nowrap}
+.bg{border:0;border-radius:10px;background:#e5e5ea;color:#1d1d1f;padding:7px 12px;font-size:13px;white-space:nowrap}
 .li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #e5e5ea;font-size:14px}
 .lk{background:none;border:0;color:#0071e3;font-size:14px;padding:0;text-align:left;word-break:break-all;flex:1}
-.nav{position:fixed;left:0;right:0;bottom:0;height:60px;padding-bottom:env(safe-area-inset-bottom);background:rgba(18,18,22,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;justify-content:space-around;align-items:center;z-index:99}
+.nav{position:fixed;left:0;right:0;bottom:0;height:60px;padding-bottom:env(safe-area-inset-bottom);background:rgba(18,18,22,.92);display:flex;justify-content:space-around;align-items:center;z-index:99}
 .nb{background:none;border:0;color:#f5f5f7;font-size:20px;width:64px;height:44px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
-.nb:active{opacity:.5}
 .home-ring{width:22px;height:22px;border:2.4px solid #f5f5f7;border-radius:50%}
 </style>
 </head>
@@ -93,122 +92,33 @@ textarea{min-height:160px}
   <button type="button" class="nb" id="navLock" aria-label="鎖定空間">▢</button>
 </div>
 <script>
-const SEQ=["3","1","4","2"];
-const PK="qn_pub";
-const VK="qn_vault";
-const $=id=>document.getElementById(id);
-const enc=new TextEncoder();
-const dec=new TextDecoder();
+const SEQ=Array.of("3","1","4","2"),PK="qn_pub",VK="qn_vault",SL=String.fromCharCode(47);
+const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
 const empty=()=>({note:"",todos:new Array(),links:new Array()});
-let buf=new Array();
-let key=null;
-let data=empty();
-let holdTimer=null;
+let buf=new Array(),key=null,data=empty(),ht=null;
 $("pn").value=localStorage.getItem(PK)||"";
 $("pn").oninput=()=>localStorage.setItem(PK,$("pn").value);
-const b64=u=>btoa(String.fromCharCode(...u));
-const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function dk(p,salt){
-  const k=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,Array.of("deriveKey"));
-  return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,Array.of("encrypt","decrypt"));
-}
-async function save(){
-  if(!key)return;
-  const r=JSON.parse(localStorage.getItem(VK)||"{}");
-  const iv=crypto.getRandomValues(new Uint8Array(12));
-  const c=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,enc.encode(JSON.stringify(data)));
-  r.iv=b64(iv);
-  r.c=b64(new Uint8Array(c));
-  localStorage.setItem(VK,JSON.stringify(r));
-  $("vs").textContent="已加密儲存";
-}
-function toEmbed(url){
-  const host=["https://","www.","youtube",".com","/embed/"].join("");
-  const v=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/);
-  if(v)return host+v[1]+"?playsinline=1";
-  const pl=url.match(/[?&]list=([\w-]+)/);
-  if(pl&&url.includes("youtube"))return host+"videoseries?list="+pl[1];
-  return url;
-}
-function openWeb(label,url){
-  $("hg").classList.add("h");
-  Array.of("p1","p2","p3").forEach(id=>$(id).classList.add("h"));
-  $("wt").textContent=label;
-  $("wx").href=url;
-  $("wf").src=toEmbed(url);
-  $("pw").classList.remove("h");
-}
-function draw(){
-  $("tl").innerHTML="";
-  data.todos.forEach((t,i)=>{
-    const d=document.createElement("div");
-    const s=document.createElement("span");
-    const b=document.createElement("button");
-    d.className="li";
-    s.textContent=t;
-    b.type="button";
-    b.className="bg";
-    b.textContent="刪除";
-    b.onclick=async()=>{data.todos.splice(i,1);draw();await save();};
-    d.append(s,b);
-    $("tl").append(d);
-  });
-  $("ll").innerHTML="";
-  document.querySelectorAll("#hg .dyn").forEach(el=>el.remove());
-  data.links.forEach((o,i)=>{
-    const u=/^https?:\/\//i.test(o.u)?o.u:"https://"+o.u;
-    const lb=o.t||o.u;
-    const tile=document.createElement("button");
-    const ic=document.createElement("div");
-    tile.type="button";
-    tile.className="tile dyn";
-    tile.onclick=()=>openWeb(lb,u);
-    ic.className="ico c3";
-    ic.textContent=lb.slice(0,1).toUpperCase();
-    tile.append(ic,document.createTextNode(lb));
-    $("hg").append(tile);
-    const d=document.createElement("div");
-    const a=document.createElement("button");
-    const b=document.createElement("button");
-    d.className="li";
-    a.type="button";
-    a.className="lk";
-    a.textContent=lb;
-    a.onclick=()=>openWeb(lb,u);
-    b.type="button";
-    b.className="bg";
-    b.textContent="刪除";
-    b.onclick=async()=>{data.links.splice(i,1);draw();await save();};
-    d.append(a,b);
-    $("ll").append(d);
-  });
-}
-function home(){
-  $("wf").src="about:blank";
-  Array.of("p1","p2","p3","pw").forEach(id=>$(id).classList.add("h"));
-  $("hg").classList.remove("h");
-}
-function lock(){
-  buf=new Array();
-  key=null;
-  data=empty();
-  $("sn").value="";
-  home();
-  $("sec").classList.add("h");
-  $("pub").classList.remove("h");
-}
-async function openSec(p){
-  const raw=localStorage.getItem(VK);
-  if(!raw){
-    const salt=crypto.getRandomValues(new Uint8Array(16));
-    key=await dk(p,salt);
-    data=empty();
-    localStorage.setItem(VK,JSON.stringify({salt:b64(salt)}));
-  }else{
-    const r=JSON.parse(raw);
-    const k=await dk(p,ub64(r.salt));
-    if(r.iv&&r.c){
-      try{
+const b64=u=>btoa(String.fromCharCode(...u)),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dk(p,s){const k=await crypto.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,Array.of("deriveKey"));return crypto.subtle.deriveKey({name:"PBKDF2",salt:s,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,Array.of("encrypt","decrypt"));}
+async function save(){if(!key)return;const r=JSON.parse(localStorage.getItem(VK)||"{}"),iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,enc.encode(JSON.stringify(data)));r.iv=b64(iv);r.c=b64(new Uint8Array(c));localStorage.setItem(VK,JSON.stringify(r));$("vs").textContent="已加密儲存";}
+function toEmbed(u){const base="https:"+SL+SL+"www.youtube"+".com"+SL+"embed"+SL;const v=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/);if(v)return base+v.at(1)+"?playsinline=1";const pl=u.match(/[?&]list=([\w-]+)/);if(pl&&u.includes("youtube"))return base+"videoseries?list="+pl.at(1);return u;}
+function openWeb(lb,u){$("hg").classList.add("h");Array.of("p1","p2","p3").forEach(id=>$(id).classList.add("h"));$("wt").textContent=lb;$("wx").href=u;$("wf").src=toEmbed(u);$("pw").classList.remove("h");}
+function draw(){$("tl").innerHTML="";data.todos.forEach((t,i)=>{const d=document.createElement("div"),s=document.createElement("span"),b=document.createElement("button");d.className="li";s.textContent=t;b.type="button";b.className="bg";b.textContent="刪除";b.onclick=async()=>{data.todos.splice(i,1);draw();await save();};d.append(s,b);$("tl").append(d);});$("ll").innerHTML="";document.querySelectorAll("#hg .dyn").forEach(e=>e.remove());data.links.forEach((o,i)=>{const u=/^https?:\/\//i.test(o.u)?o.u:"https:"+SL+SL+o.u,lb=o.t||o.u;const tl=document.createElement("button"),ic=document.createElement("div");tl.type="button";tl.className="tile dyn";tl.onclick=()=>openWeb(lb,u);ic.className="ico c3";ic.textContent=lb.slice(0,1).toUpperCase();tl.append(ic,document.createTextNode(lb));$("hg").append(tl);const d=document.createElement("div"),a=document.createElement("button"),b=document.createElement("button");d.className="li";a.type="button";a.className="lk";a.textContent=lb;a.onclick=()=>openWeb(lb,u);b.type="button";b.className="bg";b.textContent="刪除";b.onclick=async()=>{data.links.splice(i,1);draw();await save();};d.append(a,b);$("ll").append(d);});}
+function home(){$("wf").src="about:blank";Array.of("p1","p2","p3","pw").forEach(id=>$(id).classList.add("h"));$("hg").classList.remove("h");}
+function lock(){buf=new Array();key=null;data=empty();$("sn").value="";home();$("sec").classList.add("h");$("pub").classList.remove("h");}
+async function openSec(p){const raw=localStorage.getItem(VK);if(!raw){const s=crypto.getRandomValues(new Uint8Array(16));key=await dk(p,s);data=empty();localStorage.setItem(VK,JSON.stringify({salt:b64(s)}));}else{const r=JSON.parse(raw),k=await dk(p,ub64(r.salt));if(r.iv&&r.c){try{const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(r.iv)},k,ub64(r.c));data=Object.assign(empty(),JSON.parse(dec.decode(pt)));}catch(e){return;}}key=k;}$("sn").value=data.note;draw();home();$("pub").classList.add("h");$("sec").classList.remove("h");}
+const nh=$("navHome"),clr=()=>{if(ht){clearTimeout(ht);ht=null;}};
+nh.addEventListener("pointerdown",()=>{if(key){$("pub").classList.add("h");$("sec").classList.remove("h");home();return;}clr();ht=setTimeout(()=>{ht=null;openSec(SEQ.join("-"));},2000);});
+Array.of("pointerup","pointerleave","pointercancel").forEach(ev=>nh.addEventListener(ev,clr));
+document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;$("st").textContent="目前標籤："+k;buf.push(k);if(buf.length>SEQ.length)buf.shift();if(buf.join("-")===SEQ.join("-")){const p=buf.join("-");buf=new Array();openSec(p);}});
+document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{$("hg").classList.add("h");Array.of("p1","p2","p3","pw").forEach(id=>$(id).classList.toggle("h",id!==b.dataset.o));});
+document.querySelectorAll("[data-b]").forEach(b=>b.onclick=home);
+document.querySelectorAll("[data-lock]").forEach(b=>b.onclick=lock);
+$("navBack").onclick=()=>{if(key)home();};
+$("navLock").onclick=()=>{if(key)lock();};
+$("sv").onclick=async()=>{data.note=$("sn").value;await save();};
+$("at").onclick=async()=>{const v=$("ti").value.trim();if(!v)return;data.todos.push(v);$("ti").value="";draw();await save();};
+$("al").onclick=async()=>{const u=$("lu").value.trim();if(!u)return;data.links.push({t:$("lt").value.trim(),u:u});$("lt").value="";$("lu").value="";draw();await save();};
 </script>
 </body>
 </html>
