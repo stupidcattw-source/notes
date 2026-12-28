@@ -119,6 +119,7 @@ textarea{min-height:150px}
   <button type="button" class="nb" id="nl" aria-label="鎖定空間">▢</button>
 </div>
 <script>
+  window.onerror=function(m,s,l){document.getElementById("st").textContent="錯第"+l+"行："+m;};
 const $=id=>document.getElementById(id);
 const SL=String.fromCharCode(47);
 const PROTO="https:"+SL+SL;
