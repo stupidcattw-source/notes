@@ -170,6 +170,210 @@ async function save(){
     $("sm").textContent="已加密儲存";
     capInfo();
   }catch(e){
+    $("sm").textContent="空間不足，請改用較小圖片";
+}
+}
+function emb(u){
+const b=PROTO+"www.youtube"+".com"+SL+"embed"+SL;
+const sKey="youtu.be"+SL;
+if(u.includes(sKey))return b+u.split(sKey).at(1).slice(0,11)+"?playsinline=1";
+if(u.includes("youtube.com")){
+for(const m of Array.of("watch?v=","shorts"+SL,"live"+SL,"embed"+SL)){
+if(u.includes(m))return b+u.split(m).at(1).slice(0,11)+"?playsinline=1";
+}
+if(u.includes("list="))return b+"videoseries?list="+u.split("list=").at(1).split("&").at(0);
+}
+return u;
+}
+function pic(el,v,fb){
+if(v&&v.startsWith("data:")){el.textContent="";el.style.backgroundImage="url("+v+")";}
+else{el.style.backgroundImage="";el.textContent=v||fb;}
+}
+function wp(){
+const w=dt.wp||DWP;
+$("sec").style.backgroundImage=w.startsWith("data:")?"url("+w+")":w;
+}
+function img(f,mx,q){
+return new Promise(res=>{
+const r=new FileReader();
+r.onload=()=>{
+const im=new Image();
+im.onload=()=>{
+const s=Math.min(1,mx/Math.max(im.width,im.height));
+const c=mk("canvas");
+c.width=Math.max(1,Math.round(im.width*s));
+c.height=Math.max(1,Math.round(im.height*s));
+c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+res(c.toDataURL("image/jpeg",q));
+};
+im.src=r.result;
+};
+r.readAsDataURL(f);
+});
+}
+function home(hide){
+$("wf").src="about:blank";
+Array.of("p1","p2","p3","p4","pw").forEach(i=>$(i).classList.add("h"));
+$("hg").classList.toggle("h",Boolean(hide));
+}
+function openW(lb,u){
+home(1);
+$("wt").textContent=lb;
+$("wx").href=u;
+$("wf").src=emb(u);
+$("pw").classList.remove("h");
+}
+function lock(){
+buf=new Array();
+key=null;
+dt=emp();
+$("sn").value="";
+home();
+$("sec").classList.add("h");
+$("pub").classList.remove("h");
+}
+function draw(){
+wp();
+SYS.forEach(x=>pic($("ic-"+x.k),dt.ic.get(x.k),x.d));
+$("tl").innerHTML="";
+dt.todos.forEach((t,i)=>{
+const r=mk("div","sr");
+const b=mk("button","bg","刪除");
+b.type="button";
+b.onclick=async()=>{dt.todos.splice(i,1);draw();await save();};
+r.append(mk("span","sn",t),b);
+$("tl").append(r);
+});
+$("ll").innerHTML="";
+Array.from(document.getElementsByClassName("dyn")).forEach(e=>e.remove());
+const cfg=SYS.map(x=>({id:x.k,n:x.n,fb:x.d,c:x.c}));
+dt.links.forEach((o,i)=>{
+const u=o.u.startsWith("http")?o.u:PROTO+o.u;
+const lb=o.t||o.u;
+const ik="lnk_"+(o.id||i);
+const fb=lb.slice(0,1).toUpperCase();
+cfg.push({id:ik,n:lb,fb:fb,c:"c3"});
+const tl=mk("button","tile dyn");
+const ic=mk("div","ico c3");
+tl.type="button";
+pic(ic,dt.ic.get(ik),fb);
+tl.onclick=()=>openW(lb,u);
+tl.append(ic,document.createTextNode(lb));
+$("hg").append(tl);
+const r=mk("div","sr");
+const a=mk("button","lk",lb);
+const b=mk("button","bg","刪除");
+a.type="button";
+b.type="button";
+a.onclick=()=>openW(lb,u);
+b.onclick=async()=>{dt.links.splice(i,1);dt.ic.delete(ik);draw();await save();};
+r.append(a,b);
+$("ll").append(r);
+});
+$("icg").innerHTML="";
+cfg.forEach(it=>{
+const cur=dt.ic.get(it.id);
+const r=mk("div","sr");
+const lf=mk("div","sl");
+const mi=mk("div","mi "+it.c);
+const ac=mk("div");
+const lb=mk("label","bp","換圖");
+const fi=mk("input","h");
+const tx=mk("button","bg","字");
+const rs=mk("button","bg","還原");
+ac.style.cssText="display:flex;gap:5px";
+tx.type="button";
+rs.type="button";
+pic(mi,cur,it.fb);
+lf.append(mi,mk("span","sn",it.n));
+fi.type="file";
+fi.accept="image/*";
+fi.onchange=async()=>{const f=fi.files.item(0);if(f){dt.ic.set(it.id,await img(f,140,0.75));draw();await save();}};
+tx.onclick=async()=>{const v=prompt("輸入 Emoji 或單字",cur&&!cur.startsWith("data:")?cur:it.fb);if(v!==null){dt.ic.set(it.id,v.trim().slice(0,2));draw();await save();}};
+rs.onclick=async()=>{dt.ic.delete(it.id);draw();await save();};
+lb.append(fi);
+ac.append(lb,tx,rs);
+r.append(lf,ac);
+$("icg").append(r);
+});
+capInfo();
+}
+async function openSec(p){
+const raw=localStorage.getItem(VK);
+if(!raw){
+const s=crypto.getRandomValues(new Uint8Array(16));
+key=await dk(p,s);
+dt=emp();
+localStorage.setItem(VK,JSON.stringify({salt:b64(s)}));
+}else{
+const r=JSON.parse(raw);
+const k=await dk(p,ub(r.salt));
+if(r.iv&&r.c){
+try{
+const pt=JSON.parse(D.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(r.iv)},k,ub(r.c))));
+dt={note:pt.note||"",todos:pt.todos||new Array(),links:pt.links||new Array(),wp:pt.wp||"",ic:toMap(pt.ic)};
+}catch(e){return;}
+}
+key=k;
+}
+$("sn").value=dt.note;
+draw();
+home();
+$("pub").classList.add("h");
+$("sec").classList.remove("h");
+}
+WPS.forEach(g=>{
+const b=mk("button","sw");
+b.type="button";
+b.style.background=g;
+b.onclick=async()=>{dt.wp=g;wp();await save();};
+$("wsw").append(b);
+});
+$("wf0").onchange=async()=>{const f=$("wf0").files.item(0);if(f){dt.wp=await img(f,900,0.62);wp();await save();}};
+$("wrs").onclick=async()=>{dt.wp="";wp();await save();};
+$("exp").onclick=async()=>{
+const raw=localStorage.getItem(VK)||"";
+if(navigator.clipboard&&raw){await navigator.clipboard.writeText(raw);$("sm").textContent="已複製加密備份碼";}
+else{$("impIn").value=raw;$("sm").textContent="已填入下方欄位，請全選複製";}
+};
+$("imp").onclick=()=>{
+const v=$("impIn").value.trim();
+if(!v)return;
+try{
+const o=JSON.parse(v);
+if(!o.salt)throw 1;
+localStorage.setItem(VK,v);
+$("impIn").value="";
+$("sm").textContent="已匯入，請重新解鎖";
+setTimeout(lock,700);
+}catch(e){$("sm").textContent="備份碼格式錯誤";}
+};
+const ch=()=>{if(ht){clearTimeout(ht);ht=null;}};
+$("nh").addEventListener("pointerdown",()=>{
+if(key){$("pub").classList.add("h");$("sec").classList.remove("h");home();return;}
+ch();
+ht=setTimeout(()=>{ht=null;openSec(SEQ.join("-"));},2000);
+});
+Array.of("pointerup","pointerleave","pointercancel").forEach(e=>$("nh").addEventListener(e,ch));
+Array.from(document.getElementsByClassName("pb")).forEach(b=>{
+b.onclick=()=>{
+const k=b.dataset.k;
+$("st").textContent="目前標籤："+k;
+buf.push(k);
+if(buf.length>SEQ.length)buf.shift();
+if(buf.join("-")===SEQ.join("-")){buf=new Array();openSec(SEQ.join("-"));}
+};
+});
+Array.from(document.getElementsByClassName("open-btn")).forEach(b=>{
+b.onclick=()=>{home(1);$(b.dataset.o).classList.remove("h");};
+});
+Array.from(document.getElementsByClassName("back-btn")).forEach(b=>{b.onclick=()=>home();});
+Array.from(document.getElementsByClassName("lock-btn")).forEach(b=>{b.onclick=lock;});
+$("nb").onclick=()=>{if(key)home();};
+$("nl").onclick=()=>{if(key)lock();};
+$("sv").onclick=async()=>{dt.note=$("sn").value;await save();};
+$("at").onclick=async()=>{const v=$("ti").value.trim();if(v){dt.todos.push(v);$("ti").value="";draw();await save();}};
+$("al").onclick=async()=>{const u=$("lu").value.trim();if(u){dt.links.push({id:String(Date.now()),t:$("lt").value.trim(),u:u});$("lt").value="";$("lu").value="";draw();await save();}};
 </script>
 </body>
 </html>
